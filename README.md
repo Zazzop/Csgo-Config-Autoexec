@@ -1,43 +1,43 @@
 # Zazzop CS2 Competitive Config
 
-Eski CS:GO autoexec'imin Counter-Strike 2 uyarlaması. HLTV 2025 ilk 10 oyuncusunun nişangah ve viewmodel ayarlarını tek tuşla yükler.
+My old CS:GO autoexec, converted to Counter-Strike 2. It loads the crosshair and viewmodel of the HLTV 2025 Top 10 players with a single key.
 
-## Kurulum
+## Installation
 
-### 1. Dosyaları indir
-Bu sayfada **Code > Download ZIP** ile indir ve ZIP'i aç.
+### 1. Download the files
+On this page, click **Code > Download ZIP** and extract it.
 
-### 2. cfg klasörünü bul
-Steam'de **Counter-Strike 2 > sağ tık > Yönet > Yerel dosyalara göz at**, sonra `game\csgo\cfg` klasörüne gir. Genelde yol şudur:
+### 2. Find your cfg folder
+In Steam, **right-click Counter-Strike 2 > Manage > Browse local files**, then open `game\csgo\cfg`. The path is usually:
 
 ```
 C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg
 ```
 
-### 3. Kopyala
-> Klasörde zaten bir `autoexec.cfg` varsa önce adını `autoexec_yedek.cfg` yap.
+### 3. Copy the files
+> If the folder already has an `autoexec.cfg`, rename it to `autoexec_backup.cfg` first.
 
-İndirdiğin tüm `.cfg` dosyalarını bu klasöre kopyala.
+Copy all the downloaded `.cfg` files into this folder.
 
-### 4. Başlatma seçeneğini ekle
-Steam'de **Counter-Strike 2 > sağ tık > Özellikler > Başlatma Seçenekleri**:
+### 4. Add the launch option
+In Steam, **right-click Counter-Strike 2 > Properties > Launch Options**:
 
 ```
 -console -novid +exec autoexec.cfg
 ```
 
-### 5. Kontrol et
-Oyunu aç, konsolu `~` (Türkçe klavyede `"`) tuşuyla aç. `Zazzop CS2 autoexec loaded` yazısını görmelisin. Görmüyorsan konsola `exec autoexec` yaz.
+### 5. Check that it works
+Start the game and open the console with `~`. You should see `Zazzop CS2 autoexec loaded`. If you don't, type `exec autoexec` in the console.
 
-Konsol açılmıyorsa: **Ayarlar > Oyun > Geliştirici Konsolunu Etkinleştir: Evet**.
+If the console does not open: **Settings > Game > Enable Developer Console: Yes**.
 
-## Tuşlar
+## Key Bindings
 
-### Nişangah ve viewmodel
+### Crosshair and viewmodel
 
-| Tuş | Sıra | Oyuncu | Takım | Paylaşım kodu |
-|-----|------|--------|-------|---------------|
-| F1 | - | Zazzop (benim) | - | - |
+| Key | Rank | Player | Team | Share code |
+|-----|------|--------|------|------------|
+| F1 | - | Zazzop (mine) | - | - |
 | F2 | 1 | ZywOo | Vitality | `CS8OnDnEM6wxb399PxBaMStOMrBFfwGz3yicDNDndzZowM` |
 | F3 | 2 | donk | Spirit | `CSaTx2C7rk3mOaxNSNh9JCskMX8vAD6rEaEUnC83qusjsb` |
 | F4 | 3 | ropz | Vitality | `CSUxjvBKxbaTKG5sfdufqzDvzeAiaTuveQmT6XFOvWmvAc` |
@@ -49,57 +49,57 @@ Konsol açılmıyorsa: **Ayarlar > Oyun > Geliştirici Konsolunu Etkinleştir: E
 | F10 | 9 | KSCERATO | FURIA | `CSpKpvH5JUnPNt2xCxniRnQhkVQTGnrJSpcBbemTVzZYqk` |
 | F11 | 10 | Spinx | MOUZ | `CSqvLJtn4UrvzStpGJP9PjwVCYhsA44tkbwDWbeiLZKGhF` |
 
-Sadece nişangahı almak istersen kodu **Ayarlar > Oyun > Nişangah** bölümünden içe aktarabilirsin.
+If you only want a crosshair, import its share code under **Settings > Game > Crosshair**.
 
-### Oyun tuşları
+### Gameplay keys
 
-| Tuş | İşlev |
-|-----|-------|
-| Tekerlek aşağı | Zıpla |
-| Tekerlek yukarı | Önceki silah |
-| Mouse4 | El değiştir |
-| Mouse5 | Flash bombası |
-| V | Sesli konuşma |
-| H | Oyun sesini değiştir |
-| K / L / O / P | Viewmodel hazır ayarları |
+| Key | Action |
+|-----|--------|
+| Mouse wheel down | Jump |
+| Mouse wheel up | Previous weapon |
+| Mouse4 | Switch hands |
+| Mouse5 | Flashbang |
+| V | Voice chat |
+| H | Change game volume |
+| K / L / O / P | Viewmodel presets |
 
-## Kendine göre değiştirme
+## Customization
 
-`autoexec.cfg` dosyasını Not Defteri ile aç. En sık değiştirilenler:
+Open `autoexec.cfg` with Notepad. The lines you are most likely to change:
 
-| Satır | Anlamı |
-|-------|--------|
-| `sensitivity 2.0` | Mouse hassasiyeti |
-| `fps_max 300` | FPS sınırı (`0` = sınırsız) |
-| `volume 0.5` | Oyun sesi |
-| `bind "mouse5" "slot7"` | Tuş ataması |
+| Line | Meaning |
+|------|---------|
+| `sensitivity 2.0` | Mouse sensitivity |
+| `fps_max 300` | FPS limit (`0` = unlimited) |
+| `volume 0.5` | Game volume |
+| `bind "mouse5" "slot7"` | Key binding |
 
-Kendi nişangahın `my_crosshair.cfg` dosyasında. Kaydettikten sonra konsola `exec autoexec` yazman yeterli.
+Your own crosshair is in `my_crosshair.cfg`. After saving, type `exec autoexec` in the console.
 
-## Önerilen ayarlar (elle yapılır)
+## Recommended Settings (set manually)
 
-- **Görüntü:** 1024x768 (4:3), en yüksek yenileme hızı, V-Sync kapalı
-- **Mouse:** 400 DPI, 1000 Hz, Windows işaretçi hızı 6/11
+- **Video:** 1024x768 (4:3), highest refresh rate, V-Sync off
+- **Mouse:** 400 DPI, 1000 Hz, Windows pointer speed 6/11
 
-## Sorun giderme
+## Troubleshooting
 
-| Sorun | Çözüm |
-|-------|-------|
-| Ayarlar yüklenmiyor | Dosya adının `autoexec.cfg.txt` olmadığından ve `game\csgo\cfg` içinde olduğundan emin ol |
-| `Unknown command` yazıyor | CS2 güncellemesiyle komut kaldırılmış olabilir, o satırı sil |
-| F tuşları çalışmıyor | Dizüstünde `Fn` ile birlikte dene |
+| Problem | Solution |
+|---------|----------|
+| Settings do not load | Make sure the file is not named `autoexec.cfg.txt` and is inside `game\csgo\cfg` |
+| Console shows `Unknown command` | A CS2 update may have removed the command; delete that line |
+| F keys do not work | On a laptop, try them together with `Fn` |
 
-## Bilgiler hakkında
+## About the Data
 
-- Sıralama: [HLTV Top 20 players of 2025](https://www.hltv.org/news/43492/top-20-players-of-2025-introduction)
-- Oyuncu ayarları: [TinyBoost](https://tinyboost.app/configs/players) ve [ProSettings](https://prosettings.net/), 8 Aralık 2026 tarihli. Oyuncular ayarlarını sık değiştirir.
-- Kaynakların ayrıştığı durumlar ilgili `pro_*.cfg` dosyasının başında not edildi.
-- Nişangah komutları Eylül 2026 sistemine göredir ve üçüncü taraf rehberlerden derlenmiştir. Config henüz oyun içinde test edilmedi.
+- Ranking: [HLTV Top 20 players of 2025](https://www.hltv.org/news/43492/top-20-players-of-2025-introduction)
+- Player settings: [TinyBoost](https://tinyboost.app/configs/players) and [ProSettings](https://prosettings.net/), as of 8 December 2026. Players change their settings often.
+- Where the sources disagree, there is a note at the top of the matching `pro_*.cfg` file.
+- The crosshair commands follow the September 2026 system and were compiled from third-party guides. This config has not been tested in game yet.
 
-## CS:GO sürümünden farklar
+## Changes from the CS:GO Version
 
-- Jumpthrow bind'i kaldırıldı: CS2 resmi sunucularda zıplama ve atışı birleştiren bind'leri yok sayıyor.
-- Hareket tuşlarından `r_cleardecals` çıkarıldı.
-- CS2'de çalışmayan ağ (`cl_interp`, `cl_updaterate`, `cl_cmdrate`), silah sallanması ve `cl_righthand` komutları silindi.
-- `config.cfg` ve `video.txt` CS:GO dosyaları olduğu için kaldırıldı.
-- CS2 için doğrulanamayan veya önemsiz bazı eski satırlar çıkarıldı.
+- Removed the jumpthrow bind: CS2 ignores binds that combine jump and attack on official servers.
+- Removed `r_cleardecals` from the movement keys.
+- Removed the network (`cl_interp`, `cl_updaterate`, `cl_cmdrate`), weapon bob and `cl_righthand` commands, which no longer work in CS2.
+- Removed `config.cfg` and `video.txt`, which were CS:GO files.
+- Removed some other old lines that were minor or could not be verified for CS2.
