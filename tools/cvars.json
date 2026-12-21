@@ -1,0 +1,208 @@
+{
+ "source": "https://github.com/SteamDatabase/GameTracking-CS2",
+ "version": "1.42.0.2",
+ "date": "Dec 16 2026",
+ "commands": [
+  "bind",
+  "echo",
+  "exec",
+  "incrementvar",
+  "invprev",
+  "slot7",
+  "switchhands"
+ ],
+ "cvars": {
+  "cl_autohelp": [
+   null,
+   null
+  ],
+  "cl_crosshair_drawoutline": [
+   0.0,
+   2.0
+  ],
+  "cl_crosshair_dynamic_maxdist_splitratio": [
+   0.0,
+   1.0
+  ],
+  "cl_crosshair_dynamic_splitalpha_innermod": [
+   0.0,
+   1.0
+  ],
+  "cl_crosshair_dynamic_splitalpha_outermod": [
+   0.3,
+   1.0
+  ],
+  "cl_crosshair_dynamic_splitdist": [
+   0.0,
+   127.0
+  ],
+  "cl_crosshair_dynamic_spread_limit": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshair_gap": [
+   -3840.0,
+   3840.0
+  ],
+  "cl_crosshair_length": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshair_recoil": [
+   null,
+   null
+  ],
+  "cl_crosshair_screen_height": [
+   240.0,
+   null
+  ],
+  "cl_crosshair_t": [
+   null,
+   null
+  ],
+  "cl_crosshair_thickness": [
+   0.0,
+   32.0
+  ],
+  "cl_crosshaircolor_a": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshaircolor_b": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshaircolor_g": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshaircolor_r": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshairdot": [
+   null,
+   null
+  ],
+  "cl_crosshairoutline_a": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshairoutline_b": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshairoutline_g": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshairoutline_r": [
+   0.0,
+   255.0
+  ],
+  "cl_crosshairstyle": [
+   0.0,
+   9.0
+  ],
+  "cl_hud_telemetry_frametime_show": [
+   null,
+   null
+  ],
+  "cl_hud_telemetry_ping_show": [
+   null,
+   null
+  ],
+  "cl_radar_always_centered": [
+   null,
+   null
+  ],
+  "cl_radar_rotate": [
+   null,
+   null
+  ],
+  "cl_radar_scale": [
+   0.25,
+   1.0
+  ],
+  "con_enable": [
+   null,
+   null
+  ],
+  "fps_max": [
+   null,
+   null
+  ],
+  "gameinstructor_enable": [
+   null,
+   null
+  ],
+  "hud_showtargetid": [
+   null,
+   null
+  ],
+  "mm_dedicated_search_maxping": [
+   25.0,
+   350.0
+  ],
+  "r_drawtracers_firstperson": [
+   null,
+   null
+  ],
+  "sensitivity": [
+   0.0001,
+   8.0
+  ],
+  "snd_deathcamera_volume": [
+   0.0,
+   1.0
+  ],
+  "snd_mapobjective_volume": [
+   0.0,
+   1.0
+  ],
+  "snd_menumusic_volume": [
+   0.0,
+   1.0
+  ],
+  "snd_musicvolume": [
+   0.0,
+   1.0
+  ],
+  "snd_roundend_volume": [
+   0.0,
+   1.0
+  ],
+  "snd_roundstart_volume": [
+   0.0,
+   1.0
+  ],
+  "snd_tensecondwarning_volume": [
+   0.0,
+   1.0
+  ],
+  "viewmodel_fov": [
+   60.0,
+   68.0
+  ],
+  "viewmodel_offset_x": [
+   -2.0,
+   2.5
+  ],
+  "viewmodel_offset_y": [
+   -2.0,
+   2.0
+  ],
+  "viewmodel_offset_z": [
+   -2.0,
+   2.0
+  ],
+  "viewmodel_presetpos": [
+   null,
+   null
+  ],
+  "volume": [
+   0.0,
+   1.0
+  ]
+ }
+}

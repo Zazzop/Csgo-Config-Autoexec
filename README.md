@@ -49,8 +49,10 @@ Drop all the `.cfg` files into that folder.
 Right-click **Counter-Strike 2 → Properties → Launch Options** and paste:
 
 ```
--console -novid +exec autoexec.cfg
+-console +exec autoexec
 ```
+
+`-novid` is not needed: CS2 has no intro video to skip.
 
 ✅ **Done!** Start the game, open the console with <kbd>~</kbd> and look for `Zazzop CS2 autoexec loaded`.
 
@@ -136,6 +138,9 @@ CSqvLJtn4UrvzStpGJP9PjwVCYhsA44tkbwDWbeiLZKGhF
 | <kbd>H</kbd> | 🔊 Change game volume |
 | <kbd>K</kbd> <kbd>L</kbd> <kbd>O</kbd> <kbd>P</kbd> | 🔫 Viewmodel presets |
 
+> [!NOTE]
+> These binds replace some CS2 defaults: <kbd>F3</kbd> autobuy, <kbd>F4</kbd> rebuy, <kbd>F5</kbd> screenshot, <kbd>F10</kbd> quit prompt, <kbd>V</kbd> radio wheel, <kbd>H</kbd> switch hands and <kbd>Mouse4</kbd> voice chat. If you use one of them, change that line in `autoexec.cfg`.
+
 <a id="customize"></a>
 
 ## 🛠️ Make It Yours
@@ -188,7 +193,7 @@ Turn on **Settings → Game → Enable Developer Console**.
 
 <br>
 
-A CS2 update may have removed that command. Delete the line.
+A CS2 update may have removed that command. Delete the line, or see [Check the files](#check).
 
 </details>
 
@@ -201,12 +206,34 @@ On a laptop, try them together with <kbd>Fn</kbd>.
 
 </details>
 
+<a id="check"></a>
+
+<details>
+<summary>🧪 <b>Check the files after a CS2 update</b></summary>
+
+<br>
+
+With [Python 3](https://www.python.org/downloads/) installed, run this in the repository folder. It finds removed commands, values out of range, missing files and crosshairs that differ from their share code:
+
+```
+python tools/check.py
+```
+
+To check against a newer CS2 version, download [GameTracking-CS2](https://github.com/SteamDatabase/GameTracking-CS2) first:
+
+```
+git clone --depth 1 https://github.com/SteamDatabase/GameTracking-CS2
+python tools/check.py --refresh GameTracking-CS2
+```
+
+</details>
+
 ---
 
 ## ℹ️ Good to Know
 
 > [!NOTE]
-> This config has **not been tested in game yet**. The crosshair commands follow the September 2026 system and were compiled from third-party guides.
+> This config has **not been tested in game yet**. Every command and value is checked against the variable list of CS2 1.42.0.2 (16 December 2026), published by [SteamDatabase](https://github.com/SteamDatabase/GameTracking-CS2), and every `pro_*.cfg` is checked against the player's own share code.
 
 - 🏅 Ranking: [HLTV Top 20 players of 2025](https://www.hltv.org/news/43492/top-20-players-of-2025-introduction)
 - 📊 Player settings: [TinyBoost](https://tinyboost.app/configs/players) and [ProSettings](https://prosettings.net/), as of 8 December 2026. Pros change settings often.
@@ -221,6 +248,8 @@ On a laptop, try them together with <kbd>Fn</kbd>.
 - Removed `r_cleardecals` from the movement keys.
 - Removed network (`cl_interp`, `cl_updaterate`, `cl_cmdrate`), weapon bob and `cl_righthand` commands, which no longer work in CS2.
 - Removed `config.cfg` and `video.txt`, which were CS:GO files.
+- Removed `cl_autowepswitch`, which CS2 no longer has. There is no replacement for it.
+- Every crosshair file sets `cl_crosshair_recoil 0`. CS2 now turns "Follow Recoil" on by default, and none of these players use it.
 - Removed some other old lines that were minor or could not be verified for CS2.
 
 </details>
