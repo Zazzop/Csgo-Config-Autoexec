@@ -15,8 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "tools" / "cvars.json"
 ALPHABET = "ABCDEFGHJKLMNOPQRSTUVWXYZabcdefhijkmnopqrstuvwxyz23456789"
+# CS2 ignores a bind with more than one of these, and official servers may kick for automated input
+# (Valve, August 2024).
+MOVE_OR_ATTACK = {"+forward", "+back", "+left", "+right", "+jump", "+duck", "+sprint", "+attack", "+attack2"}
 # "+x" commands are key actions; the dump does not list all of them.
-KEY_ACTIONS = {"+jump", "+voicerecord"}
+KEY_ACTIONS = MOVE_OR_ATTACK | {"+voicerecord"}
 
 
 def commands(line):
@@ -87,14 +90,20 @@ def check_command(cmd, snapshot, where, errors):
     low = name.lower()
     if low in KEY_ACTIONS or low in snapshot["commands"]:
         if low == "bind" and len(args) == 2:
-            for inner in commands(args[1]):
+            actions = commands(args[1])
+            for inner in actions:
                 check_command(inner, snapshot, where, errors)
+            if len({a[0].lower().replace("-", "+", 1) for a in actions} & MOVE_OR_ATTACK) > 1:
+                errors.append(f"{where}: one key does several movement or attack actions, CS2 does not allow that")
         elif low == "exec":
             target = args[0] if args[0].endswith(".cfg") else args[0] + ".cfg"
             if not (ROOT / target).is_file():
                 errors.append(f"{where}: exec target {target} does not exist")
         elif low == "incrementvar":
             check_command([args[0], args[1]], snapshot, where, errors)
+        return
+    if low in snapshot["locked"]:
+        errors.append(f"{where}: {name} is a cheat or developer variable, it does nothing in a normal game")
         return
     if low not in snapshot["cvars"]:
         errors.append(f"{where}: {name} is not in CS2 {snapshot['version']} (new in a later version? run --refresh)")
@@ -103,9 +112,15 @@ def check_command(cmd, snapshot, where, errors):
         errors.append(f"{where}: {name} needs exactly one value")
         return
     value = float(args[0])
-    low_limit, high_limit = snapshot["cvars"][low]
+    low_limit, high_limit, _ = snapshot["cvars"][low]
     if low_limit is not None and value < low_limit or high_limit is not None and value > high_limit:
         errors.append(f"{where}: {name} {args[0]} is outside {low_limit}..{high_limit}")
+
+
+def same_as_default(cmd, snapshot):
+    """True for a line that only repeats CS2's own default."""
+    limits = snapshot["cvars"].get(cmd[0].lower())
+    return limits is not None and len(cmd) == 2 and float(cmd[1]) == limits[2]
 
 
 def check():
@@ -117,6 +132,9 @@ def check():
         for number, cmd in read_cfg(path):
             check_command(cmd, snapshot, f"{path.name}:{number}", errors)
         if path.name == "autoexec.cfg":
+            for number, cmd in read_cfg(path):
+                if same_as_default(cmd, snapshot):
+                    errors.append(f"{path.name}:{number}: {' '.join(cmd)} is already the default, delete the line")
             continue
         crosshairs[path.name] = {cmd[0]: cmd[1] for _, cmd in read_cfg(path) if cmd[0] != "echo"}
 
@@ -145,6 +163,12 @@ def check():
             if float(values[key]) != want:
                 errors.append(f"{name}: {key} is {values[key]}, but the share code says {want}")
     errors += [f"README.md: {code} belongs to no pro_*.cfg" for code in sorted(codes)]
+
+    # The "Make It Yours" table must quote lines that are really in autoexec.cfg.
+    lines = [cmd for _, cmd in read_cfg(ROOT / "autoexec.cfg")]
+    for quoted in re.findall(r"^\| `([^`]+)` \|", readme.split("## 🛠️")[1].split("<details>")[0], re.M):
+        if commands(quoted)[0] not in lines:
+            errors.append(f"README.md: `{quoted}` is not in autoexec.cfg")
 
     for line in errors:
         print("ERROR", line)
@@ -181,6 +205,16 @@ def refresh(dump):
         m = re.search(which + r": (-?[\d.]+)", rest)
         return float(m.group(1)) if m else None
 
+    # CS2 replaces some engine defaults when it starts, for example fps_max 120 -> 400.
+    override = (dump / "game/csgo/gameinfo.gi").read_text(encoding="utf-8", errors="replace")
+
+    def default(name):
+        m = re.search(rf'"{name}"\s+(?:"([^"]*)"|\{{[^}}]*?"default"\s+"([^"]*)")', override)
+        value = (m.group(1) or m.group(2)) if m else cvars[name].partition(" (")[0]
+        return float({"true": 1, "false": 0}.get(value, value))
+
+    known = used & set(cvars)
+    locked = {n for n in known if re.search(r"\((?:[^)]*[ ,])?(?:cheat|developmentonly)[ )]", cvars[n])}
     # "hidden" size/thickness/alpha leftovers from CS:GO exist but no longer change anything.
     dead = {"cl_crosshairsize", "cl_crosshairthickness", "cl_crosshairalpha"}
     snapshot = {
@@ -188,7 +222,8 @@ def refresh(dump):
         "version": inf["PatchVersion"],
         "date": inf["VersionDate"],
         "commands": sorted(used & set(cmds)),
-        "cvars": {n: [limit(cvars[n], "min"), limit(cvars[n], "max")] for n in sorted((used & set(cvars)) - dead)},
+        "locked": sorted(locked),
+        "cvars": {n: [limit(cvars[n], "min"), limit(cvars[n], "max"), default(n)] for n in sorted(known - dead - locked)},
     }
     SNAPSHOT.write_text(json.dumps(snapshot, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {SNAPSHOT.name}: {len(snapshot['cvars'])} variables, {len(snapshot['commands'])} commands")
