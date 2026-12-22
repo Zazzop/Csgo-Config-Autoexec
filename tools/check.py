@@ -106,21 +106,31 @@ def check_command(cmd, snapshot, where, errors):
         errors.append(f"{where}: {name} is a cheat or developer variable, it does nothing in a normal game")
         return
     if low not in snapshot["cvars"]:
-        errors.append(f"{where}: {name} is not in CS2 {snapshot['version']} (new in a later version? run --refresh)")
+        errors.append(f"{where}: {name} is not in tools/cvars.json: removed from CS2, or new in this repository (then run --refresh)")
         return
     if len(args) != 1:
         errors.append(f"{where}: {name} needs exactly one value")
         return
-    value = float(args[0])
+    value = number(args[0])
+    if value is None:
+        errors.append(f"{where}: {name} needs a number, not {args[0]}")
+        return
     low_limit, high_limit, _ = snapshot["cvars"][low]
     if low_limit is not None and value < low_limit or high_limit is not None and value > high_limit:
         errors.append(f"{where}: {name} {args[0]} is outside {low_limit}..{high_limit}")
 
 
+def number(text):
+    try:
+        return float({"true": 1, "false": 0}.get(text.lower(), text))
+    except ValueError:
+        return None
+
+
 def same_as_default(cmd, snapshot):
     """True for a line that only repeats CS2's own default."""
     limits = snapshot["cvars"].get(cmd[0].lower())
-    return limits is not None and len(cmd) == 2 and float(cmd[1]) == limits[2]
+    return limits is not None and len(cmd) == 2 and number(cmd[1]) == limits[2]
 
 
 def check():

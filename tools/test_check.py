@@ -24,7 +24,8 @@ class CheckTest(unittest.TestCase):
             self.assertTrue(any("several" in p for p in problems(line)), line)
 
     def test_unknown_locked_and_out_of_range(self):
-        self.assertIn("is not in CS2", problems("cl_updaterate 128")[0])
+        self.assertIn("is not in tools/cvars.json", problems("cl_updaterate 128")[0])
+        self.assertIn("needs a number", problems("viewmodel_fov wide")[0])
         self.assertIn("cheat or developer", problems("r_drawparticles 0", locked=["r_drawparticles"])[0])
         self.assertIn("outside", problems("viewmodel_fov 54")[0])
 

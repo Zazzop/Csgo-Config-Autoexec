@@ -312,7 +312,7 @@ python tools/check.py --refresh GameTracking-CS2
 - Removed `config.cfg` and `video.txt`, which were CS:GO files.
 - Removed `cl_autowepswitch`, which CS2 no longer has. There is no replacement for it.
 - Every crosshair file sets `cl_crosshair_recoil 0`. CS2 now turns "Follow Recoil" on by default, and none of these players use it.
-- Removed lines that only repeated CS2's own defaults (radar centring and rotation, target names, round start music, game instructor).
+- Removed lines that only repeated CS2's own defaults (radar centring and rotation, target names, round start music, game instructor). If you had changed one of these yourself, CS2 now keeps your value.
 - Removed some other old lines that were minor or could not be verified for CS2.
 
 </details>
